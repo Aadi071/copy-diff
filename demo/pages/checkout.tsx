@@ -4,7 +4,7 @@ export default function Page({ total }) {
     <main className="p-4">
       <h1>Checkout</h1>
       <input placeholder="Full name" />
-      <button>Complete purchase</button>
+      <button>Buy it now</button>
       <small>You will not be charged {total} today</small>
     </main>
   );
