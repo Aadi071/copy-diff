@@ -1,0 +1,62 @@
+{
+  "name": "copy-diff",
+  "version": "0.1.0",
+  "description": "List the words that users will see change in a pull request, for people who do not read code.",
+  "keywords": [
+    "copy",
+    "ux-writing",
+    "content-design",
+    "i18n",
+    "react",
+    "jsx",
+    "code-review",
+    "github-actions"
+  ],
+  "license": "MIT",
+  "author": "Aadi071",
+  "homepage": "https://github.com/Aadi071/copy-diff#readme",
+  "bugs": "https://github.com/Aadi071/copy-diff/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aadi071/copy-diff.git"
+  },
+  "type": "module",
+  "bin": {
+    "copy-diff": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./schema/*": "./schema/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "schema"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "npm run build && tsc",
+    "test": "npm run build && vitest run",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "@babel/parser": "^7.29.21",
+    "picomatch": "^4.0.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/picomatch": "^4.0.3",
+    "ajv": "^8.20.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48"
+  }
+}

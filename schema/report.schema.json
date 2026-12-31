@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "copy-diff report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["base", "head", "changes", "variables", "unsure", "otherLanguages", "files", "withWording", "notRead", "notKnown", "notes"],
+  "properties": {
+    "base": { "type": "string", "description": "Commit that was compared with" },
+    "head": { "type": "string", "description": "Commit that was checked, or \"working folder\"" },
+    "changes": { "$ref": "#/definitions/changes", "description": "The changes of wording. Only these count for --exit-code" },
+    "variables": { "$ref": "#/definitions/changes", "description": "Same words, but another variable in them" },
+    "unsure": { "$ref": "#/definitions/changes", "description": "Changes in files that show nothing by themselves. Users may see these texts or not" },
+    "otherLanguages": {
+      "type": "array",
+      "description": "Changed texts in languages other than the main one",
+      "items": { "type": "object", "additionalProperties": false, "required": ["language", "texts"], "properties": { "language": { "type": "string" }, "texts": { "type": "integer", "minimum": 1 } } }
+    },
+    "files": { "type": "integer", "minimum": 0, "description": "How many changed files were read" },
+    "withWording": { "type": "integer", "minimum": 0, "description": "How many of them have wording in them, changed or not" },
+    "notRead": {
+      "type": "array",
+      "description": "Files that should have been read, but could not",
+      "items": { "type": "object", "additionalProperties": false, "required": ["file", "problem"], "properties": { "file": { "type": "string" }, "problem": { "type": "string" } } }
+    },
+    "notKnown": {
+      "type": "array",
+      "description": "Changed files of a kind that can hold wording, and that no reader knows",
+      "items": { "type": "object", "additionalProperties": false, "required": ["extension", "files"], "properties": { "extension": { "type": "string" }, "files": { "type": "integer", "minimum": 1 } } }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "definitions": {
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "group", "label", "before", "after", "file", "line", "key"],
+        "properties": {
+          "type": { "enum": ["changed", "new", "removed"] },
+          "group": { "type": "string", "description": "Readable name of the page or component" },
+          "label": { "type": "string", "description": "What it is, such as \"Button\". For a translation, its key" },
+          "before": { "type": ["string", "null"], "description": "null when the text is new" },
+          "after": { "type": ["string", "null"], "description": "null when the text was removed" },
+          "file": { "type": "string", "description": "Path from the repo root" },
+          "line": { "type": "integer", "minimum": 1, "description": "Where the new text is, or the old one when it was removed" },
+          "key": { "type": ["string", "null"], "description": "The key in a translation file" }
+        }
+      }
+    }
+  }
+}
