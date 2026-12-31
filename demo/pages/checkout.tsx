@@ -1,11 +1,9 @@
-// Only a comment, no new wording.
-export default function Page({ total }) {
+export default function Page() {
   return (
-    <main className="p-4">
+    <main>
       <h1>Checkout</h1>
-      <input placeholder="Full name" />
-      <button>Buy it now</button>
-      <small>You will not be charged {total} today</small>
+      <input placeholder="Name" />
+      <button>Pay now</button>
     </main>
   );
 }
