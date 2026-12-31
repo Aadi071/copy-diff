@@ -1,3 +1,4 @@
+// Only a comment, no new wording.
 export default function Page({ total }) {
   return (
     <main className="p-4">
