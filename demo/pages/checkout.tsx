@@ -1,9 +1,10 @@
-export default function Page() {
+export default function Page({ total }) {
   return (
-    <main>
+    <main className="p-4">
       <h1>Checkout</h1>
-      <input placeholder="Name" />
-      <button>Pay now</button>
+      <input placeholder="Full name" />
+      <button>Complete purchase</button>
+      <small>You will not be charged {total} today</small>
     </main>
   );
 }
