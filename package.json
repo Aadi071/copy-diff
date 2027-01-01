@@ -1,5 +1,5 @@
 {
-  "name": "copy-diff",
+  "name": "@aadi071/copy-diff",
   "version": "0.1.0",
   "description": "List the words that users will see change in a pull request, for people who do not read code.",
   "keywords": [
@@ -19,6 +19,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Aadi071/copy-diff.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "type": "module",
   "bin": {

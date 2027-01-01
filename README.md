@@ -5,7 +5,7 @@ See which words change for your users in a pull request, without reading the cod
 A pull request changes 14 files. Somewhere in it, "Pay now" became "Complete purchase". The writer, the translator or the support team should know, but they do not read code, and developers read past it. `copy-diff` lists only the words, before and after, in one comment.
 
 ```
-$ npx copy-diff --base main
+$ npx @aadi071/copy-diff --base main
 
 4 wording changes
 
@@ -27,7 +27,7 @@ It only reads files. It never runs your code, never changes a file, and uses no 
 You need Node 22.12 or newer, and a Git repo.
 
 ```sh
-npx copy-diff --base main
+npx @aadi071/copy-diff --base main
 ```
 
 | Option | Meaning |
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npx copy-diff --format github
+      - run: npx @aadi071/copy-diff --format github
         env:
           GITHUB_TOKEN: ${{ github.token }}
 ```
